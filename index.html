@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Network Field Kit · Bryan Barzola</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#15283a;font:16px/1.5 system-ui,sans-serif}
+main{width:min(94%,1340px);margin:0 auto;padding:24px 0}
+header,.bar,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,.tag,th,small{font:600 12px/1.5 monospace;letter-spacing:.065em;text-transform:uppercase}
+a{color:inherit;text-underline-offset:4px}
+header{border-bottom:1px solid #bdcbd2;padding-bottom:16px}
+h1{font-size:clamp(36px,5vw,65px);letter-spacing:-.06em;line-height:1.1;margin:24px 0}
+nav{justify-content:flex-start;gap:6px;margin-bottom:26px}
+nav a,button,.file{background:white;border:1px solid #c0ced8;padding:10px 15px;border-radius:7px;font:600 14px system-ui;cursor:pointer;color:inherit;text-decoration:none}
+nav a[aria-current],#run{background:#1259c3;color:white;border-color:#1259c3}
+nav a:hover,button:hover,.file:hover{box-shadow:0 0 0 2px #9cbef5}
+h2{font-size:clamp(22px,3vw,32px);margin:4px 0;letter-spacing:-.03em}
+p{margin:6px 0 18px;color:#435870;max-width:90ch}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px}
+section{min-width:0;background:white;border:1px solid #d4dce5;border-radius:12px;padding:16px}
+.tag{color:#075a56}
+textarea{width:100%;min-height:330px;background:#102337;color:#beeedf;font:14px/1.65 monospace;padding:16px;border:0;border-radius:8px;resize:vertical;margin:14px 0;tab-size:2}
+#status{padding:12px;background:#e7f6ed;border-radius:6px;margin:16px 0;color:#155940;white-space:pre-wrap}
+#status.warn{color:#74400b;background:#fff0da}
+.scroll{overflow:auto;max-height:540px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+th{background:#eef3fa;position:sticky;top:0}
+th,td{padding:12px 9px;border-bottom:1px solid #dde5ec;vertical-align:top}
+td{white-space:pre-wrap;overflow-wrap:anywhere;min-width:78px}
+td:first-child{font-weight:650}
+button:disabled{opacity:.45;cursor:default}
+footer{margin-top:24px}
+@media(max-width:850px){.grid{grid-template-columns:100%}textarea{min-height:200px}section{padding:12px}nav a,button{padding:9px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="https://bryanbarzola7.github.io/#projects">← Bryan Barzola</a><span>Network engineering / Site reliability</span></header>
+<h1>Network Field Kit</h1>
+<nav aria-label="Tools"></nav>
+<h2></h2>
+<p id="hint"></p>
+<div class="grid">
+<section>
+<div class="bar"><label for="source" class="tag" id="type">Input</label>
+<button id="open">Open file</button><input type="file" hidden id="file" accept=".aql,.txt,.json"></div>
+<textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="bar"><button id="run">Run check</button><button id="restore">Load example</button></div>
+</section>
+<section>
+<div class="bar"><span class="tag">Review</span><button id="download">Save JSON</button></div>
+<div role="status" id="status"></div>
+<div class="scroll"><table aria-label="Results"></table></div>
+</section>
+</div>
+<footer><span>Local processing · Synthetic examples · No device access</span>
+<a href="https://github.com/BryanBarzola7/network-field-kit">Code, tests &amp; CLI ↗</a></footer>
+</main>
+<script src="aql.js"></script>
+<script src="checks.js"></script>
+<script src="tools.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
